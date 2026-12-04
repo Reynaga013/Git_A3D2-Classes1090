@@ -426,10 +426,46 @@ h1 {
   padding-block: clamp(1.9rem, 4.5vw, 3.2rem);
 }
 
-.main h2 {
+.blocks-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
   margin-block-end: 1.1rem;
+}
+
+.main h2 {
   font-size: clamp(1.6rem, 3vw, 2.15rem);
   letter-spacing: -0.045em;
+}
+
+.preview-control {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.preview-control input {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(.card:target)) .preview-control {
+    display: inline-flex;
+  }
 }
 
 /* La portada només mostra les entrades als blocs. */
@@ -496,6 +532,10 @@ body:has(.card:target) .hero-inner :is(.course, .module, .course-details),
 body:has(.card:target) .hero-inner h1 {
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+body:has(.card:target) .blocks-heading {
+  margin-block-end: 0;
 }
 
 body:has(.card:target) #blocs-tematics {
@@ -778,6 +818,7 @@ body:has(.card:target) #blocs-tematics {
 
 .illustration {
   --art-light: var(--theme-base, #efdeff);
+  --preview-delay: 0s;
   --art-dark: var(--theme-glow, #bea0f5);
   background:
     repeating-radial-gradient(circle at 87% 110%, transparent 0 1.4rem, var(--art-lines) 1.45rem 1.5rem),
@@ -786,6 +827,7 @@ body:has(.card:target) #blocs-tematics {
 
 .illustration--media {
   --art-light: var(--theme-base, #f9d5fa);
+  --preview-delay: 1.6s;
   --art-dark: var(--theme-glow, #cbabf4);
 }
 
@@ -803,8 +845,51 @@ body:has(.card:target) #blocs-tematics {
   object-fit: cover;
 }
 
+.illustration--web {
+  --preview-delay: 0.8s;
+}
+
 .illustration--web .illustration__preview {
   object-position: center 38%;
+}
+
+/* La primera imatge queda sota les altres perquè la transició mai quedi en blanc. */
+.illustration__preview + .illustration__preview {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:not(:target) .illustration__preview:nth-child(2) {
+    animation: preview-pair 12s ease-in-out var(--preview-delay) infinite;
+  }
+
+  .card:not(:target) .illustration:has(.illustration__preview:nth-child(3)) .illustration__preview:nth-child(2) {
+    animation-name: preview-middle;
+    animation-duration: 18s;
+  }
+
+  .card:not(:target) .illustration__preview:nth-child(3) {
+    animation: preview-last 18s ease-in-out var(--preview-delay) infinite;
+  }
+
+  body:has(#pausa-previsualitzacions:checked) .illustration__preview {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes preview-pair {
+  0%, 40%, 100% { opacity: 0; }
+  50%, 90% { opacity: 1; }
+}
+
+@keyframes preview-middle {
+  0%, 27%, 73%, 100% { opacity: 0; }
+  33%, 67% { opacity: 1; }
+}
+
+@keyframes preview-last {
+  0%, 60%, 100% { opacity: 0; }
+  67%, 94% { opacity: 1; }
 }
 
 .illustration::after {

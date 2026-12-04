@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Índex de pràctiques · Miguel Reynaga</title>
   <meta name="description" content="Índex de treballs, exercicis i pràctiques del mòdul 1090, organitzats per blocs temàtics.">
-  <link rel="stylesheet" href="./style.css?v=cad4910812">
+  <link rel="stylesheet" href="./style.css?v=dad8dab4e8">
 </head>
 <body>
   <a class="skip-link skip-link--index" href="#contingut">Salta al contingut</a>
@@ -103,7 +103,13 @@
   </header>
 
   <main id="contingut" class="container main" tabindex="-1">
-    <h2 id="blocs-tematics" tabindex="-1">Blocs temàtics</h2>
+    <div class="blocks-heading">
+      <h2 id="blocs-tematics" tabindex="-1">Blocs temàtics</h2>
+      <label class="preview-control">
+        <input type="checkbox" id="pausa-previsualitzacions">
+        Pausa les previsualitzacions
+      </label>
+    </div>
 
     <div class="card-grid">
       <!-- Cada article té una vista de portada i una vista de bloc activada amb :target.
@@ -117,9 +123,10 @@
           <p class="card-subtitle">Estructura i prototipatge</p>
           <p class="tag">2 pràctiques</p>
         </header>
-        <div class="card-image illustration illustration--design">
-          <img class="illustration__preview" src="./01-fitxa-personatge/fitxa-personatge.png"
-               alt="Fitxa de personatge amb un retrat i una signatura" decoding="async">
+        <div class="card-image illustration illustration--design" role="img"
+             aria-label="Fitxa de personatge i maqueta del portafolis">
+          <img class="illustration__preview" src="./01-fitxa-personatge/fitxa-personatge.png" alt="" decoding="async">
+          <img class="illustration__preview" src="./02-maqueta-portafolis/maqueta-portafolis.png" alt="" decoding="async">
         </div>
         <div class="card-body">
           <p>Recull els esbossos, els prototips i les decisions de disseny de cada projecte.</p>
@@ -166,9 +173,10 @@
           <p class="card-subtitle">HTML, CSS i disseny adaptable</p>
           <p class="tag">2 versions</p>
         </header>
-        <div class="card-image illustration illustration--web">
-          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/vista-previa.webp"
-               alt="Portada del portafolis amb la presentació i un render de perfums" decoding="async">
+        <div class="card-image illustration illustration--web" role="img"
+             aria-label="Portades de les dues versions del portafolis">
+          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/vista-previa.webp" alt="" decoding="async">
+          <img class="illustration__preview" src="./03-portafolis-html/vista-previa.webp" alt="" decoding="async">
         </div>
         <div class="card-body">
           <p>Agrupa els exemples de maquetació i les pràctiques de creació de pàgines web.</p>
@@ -214,9 +222,11 @@
           <p class="card-subtitle">Imatge, so i vídeo</p>
           <p class="tag">1 galeria</p>
         </header>
-        <div class="card-image illustration illustration--media">
-          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/casa.webp"
-               alt="Render 3D d’una casa de gnoms" decoding="async">
+        <div class="card-image illustration illustration--media" role="img"
+             aria-label="Renders 3D del portafolis: una casa de gnoms, una cuina i uns perfums">
+          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/casa.webp" alt="" decoding="async">
+          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/cocina.webp" alt="" decoding="async">
+          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/perfumes.webp" alt="" decoding="async">
         </div>
         <div class="card-body">
           <p>Reuneix les activitats d’edició i d’integració de recursos audiovisuals.</p>
