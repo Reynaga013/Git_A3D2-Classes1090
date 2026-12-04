@@ -1,0 +1,20 @@
+PORTAFOLIO - MIGUEL REYNAGA
+
+Abrir index.html. Mantener estilo.css, imagenes y videos junto al HTML.
+
+Cambios realizados para la práctica:
+- Presentación, frase principal, trabajo destacado, información personal y contacto.
+- Menú con Sobre mí, Trabajos, Currículum y Contacto.
+- Estructura con header, nav, main y section; un h1 y títulos de sección h2.
+- CSS externo con clases de nombres explícitos, sin @media, :hover, flex ni box-shadow.
+- Tres imágenes WebP en imagenes y tres vídeos MP4 en videos.
+- Descripciones alt en imágenes y controles de reproducción en vídeos.
+- Conservados los formatos originales; no se han convertido ni recomprimido los archivos.
+
+Revisión realizada:
+- Los archivos locales referenciados existen y las anclas apuntan a secciones presentes.
+- Las cuatro imágenes de la página (incluida la destacada repetida) tienen descripción.
+- El CV y los enlaces a ArtStation y a la web requieren conexión a Internet.
+
+El enunciado no enumera los selectores enseñados en clase; hay que contrastarlos
+con los apuntes. La publicación en Git es opcional y no se ha realizado.

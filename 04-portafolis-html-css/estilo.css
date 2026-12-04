@@ -1,0 +1,151 @@
+.pagina {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f7;
+    color: #222222;
+    line-height: 1.6;
+}
+
+.barra-superior {
+    background-color: white;
+    border-bottom: 1px solid #e4e4e8;
+    padding: 20px;
+}
+
+.encabezado {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.nombre {
+    display: inline-block;
+    width: 48%;
+    vertical-align: middle;
+    margin: 0;
+    font-size: 22px;
+}
+
+.iniciales {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 12px;
+    margin-right: 10px;
+}
+
+.enlace-menu {
+    margin-left: 20px;
+    font-size: 18px;
+}
+
+.enlace, .enlace-menu {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.contenido {
+    max-width: 1400px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.presentacion, .bloque {
+    background-color: white;
+    border: 1px solid #e4e4e8;
+    border-radius: 25px;
+    padding: 35px;
+    margin-bottom: 30px;
+}
+
+.presentacion {
+    padding: 50px;
+}
+
+.texto {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4%;
+    width: 47%;
+}
+
+.subtitulo {
+    display: inline-block;
+    background-color: #eaf3ff;
+    color: #007bff;
+    border-radius: 25px;
+    padding: 6px 15px;
+}
+
+.titulo {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.descripcion {
+    font-size: 18px;
+}
+
+.imagen {
+    vertical-align: middle;
+    width: 47%;
+    height: auto;
+    border-radius: 25px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    border: 1px solid #007bff;
+    border-radius: 25px;
+    padding: 10px 18px;
+    margin: 10px 5px 0 0;
+}
+
+.boton-blanco {
+    background-color: white;
+    color: #222222;
+    border-color: #e4e4e8;
+}
+
+.bloque-datos {
+    display: inline-block;
+    vertical-align: top;
+    width: 43%;
+    padding: 3%;
+    min-width: 0;
+}
+
+.nombre-seccion {
+    color: #007bff;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.titulo-seccion {
+    font-size: 24px;
+}
+
+.dato {
+    background-color: #f5f5f7;
+    border-radius: 18px;
+    padding: 15px 20px;
+    overflow-wrap: break-word;
+}
+
+.imagen-proyecto, .video-proyecto {
+    width: 30%;
+    height: auto;
+    margin: 1%;
+    border-radius: 15px;
+    vertical-align: middle;
+}
+
+.menu {
+    display: inline-block;
+    width: 50%;
+    text-align: right;
+    vertical-align: middle;
+}

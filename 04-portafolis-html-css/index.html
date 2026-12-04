@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Reynaga</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina">
+    <header class="barra-superior">
+        <div class="encabezado">
+            <p class="nombre"><span class="iniciales">MR</span> Miguel Reynaga</p>
+            <nav class="menu" aria-label="Menú principal">
+                <a class="enlace-menu" href="#sobre-mi">Sobre mí</a>
+                <a class="enlace-menu" href="#ver-mis-proyectos">Trabajos</a>
+                <a class="enlace-menu" href="https://reynaga.es/cv.html">Currículum</a>
+                <a class="enlace-menu" href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenido">
+        <section class="presentacion">
+            <div class="texto">
+                <p class="subtitulo">Artista 3D y desarrollador</p>
+                <h1 class="titulo">Hola, soy Miguel</h1>
+                <p class="descripcion">Creo mundos y escenas 3D, también creo aplicaciones que resuelven problemas reales.</p>
+                <a class="boton" href="#ver-mis-proyectos">Ver mis proyectos</a>
+                <a class="boton boton-blanco" href="#sobre-mi">Sobre mí</a>
+                <a class="boton boton-blanco" href="https://reynaga.es/cv.html">Currículum</a>
+            </div>
+            <img src="imagenes/perfumes.webp" class="imagen" alt="Render de perfumes en la nieve">
+        </section>
+
+        <div class="datos">
+            <section id="contacto" class="bloque bloque-datos">
+                <p class="nombre-seccion">CONTACTO</p>
+                <h2 class="titulo-seccion">¿Hablamos?</h2>
+                <p class="dato"><b>Correo</b><br><a class="enlace" href="mailto:miguelangel.reynaga013@gmail.com">miguelangel.reynaga013@gmail.com</a></p>
+                <p class="dato"><b>ArtStation</b><br><a class="enlace" href="https://www.artstation.com/reynaga013">Ver mis trabajos</a></p>
+                <p class="dato"><b>Mi página web</b><br><a class="enlace" href="https://reynaga.es/">Visitar mi web</a></p>
+            </section>
+            <section id="sobre-mi" class="bloque bloque-datos">
+                <p class="nombre-seccion">SOBRE MÍ</p>
+                <h2 class="titulo-seccion">Un poco sobre mí</h2>
+                <p> Soy Miguel, ahora estoy cursando un <b>CFGS de Animación 3D, Juegos y Entornos Interactivos.</b> Soy bastante autodidacta, me gusta aprender e investigar y soy muy resolutivo. Me manejo mejor trabajando solo, aunque me gusta formar parte de equipos y que gracias a la unión podamos crear proyectos grandes. Tengo 19 años y anteriormente cursé el bachillerato tecnológico en el Jaume Balmes.</p>
+            </section>
+        </div>
+
+        <section id="ver-mis-proyectos" class="bloque">
+            <p class="nombre-seccion">MIS PROYECTOS</p>
+            <h2 class="titulo-seccion">Mis renders</h2>
+            <div class="imagenes">
+                <img class="imagen-proyecto" src="imagenes/perfumes.webp" alt="Render de perfumes en un paisaje nevado" width="490" height="300">
+                <img class="imagen-proyecto" src="imagenes/casa.webp" alt="Render de una casa de gnomo" width="490" height="300">
+                <img class="imagen-proyecto" src="imagenes/cocina.webp" alt="Render de una cocina con luz natural" width="490" height="300">
+            </div>
+            <h2 class="titulo-seccion">Mis vídeos</h2>
+            <div class="imagenes">
+                <video class="video-proyecto" width="490" height="300" controls preload="metadata">
+                <source src="videos/animacion.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este vídeo.
+            </video>
+                <video class="video-proyecto" width="490" height="300" controls preload="metadata">
+                <source src="videos/cano.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este vídeo.
+            </video>
+                <video class="video-proyecto" width="490" height="300" controls preload="metadata">
+                <source src="videos/teatro.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este vídeo.
+            </video>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
