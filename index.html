@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Índex de pràctiques · Miguel Reynaga</title>
   <meta name="description" content="Índex de treballs, exercicis i pràctiques del mòdul 1090, organitzats per blocs temàtics.">
-  <link rel="stylesheet" href="./style.css?v=d59f78559a">
+  <link rel="stylesheet" href="./style.css?v=cad4910812">
 </head>
 <body>
   <a class="skip-link skip-link--index" href="#contingut">Salta al contingut</a>
@@ -16,67 +16,66 @@
   <header class="hero">
     <!-- Els controls natius canvien la paleta amb CSS. -->
     <div class="container theme-bar">
-      <fieldset class="theme-picker">
-        <legend>Paleta de colors</legend>
-        <div class="theme-options">
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-rosa" checked>
-            <label for="paleta-rosa">
-              <span class="theme-swatch" style="--swatch: #d485d4" aria-hidden="true"></span>
-              Rosa i morat
-            </label>
+      <details class="theme-menu">
+        <summary class="theme-trigger">
+          <span class="theme-indicator" aria-hidden="true"></span>
+          Paleta de colors
+        </summary>
+        <fieldset class="theme-picker">
+          <legend>Paleta de colors</legend>
+          <div class="theme-options">
+            <div class="theme-option">
+              <input type="radio" name="paleta" id="paleta-rosa" checked>
+              <label for="paleta-rosa">
+                <span class="theme-swatch" style="--swatch: #d485d4" aria-hidden="true"></span>
+                Rosa i morat
+              </label>
+            </div>
+            <div class="theme-option">
+              <input type="radio" name="paleta" id="paleta-verd">
+              <label for="paleta-verd">
+                <span class="theme-swatch" style="--swatch: #489979" aria-hidden="true"></span>
+                Verd
+              </label>
+            </div>
+            <div class="theme-option">
+              <input type="radio" name="paleta" id="paleta-blau">
+              <label for="paleta-blau">
+                <span class="theme-swatch" style="--swatch: #4b91d2" aria-hidden="true"></span>
+                Blau
+              </label>
+            </div>
+            <div class="theme-option">
+              <input type="radio" name="paleta" id="paleta-vermell">
+              <label for="paleta-vermell">
+                <span class="theme-swatch" style="--swatch: #ce5660" aria-hidden="true"></span>
+                Vermell
+              </label>
+            </div>
+            <div class="theme-option">
+              <input type="radio" name="paleta" id="paleta-gris">
+              <label for="paleta-gris">
+                <span class="theme-swatch" style="--swatch: #a8a9ae" aria-hidden="true"></span>
+                Gris clar
+              </label>
+            </div>
+            <div class="theme-option">
+              <input type="radio" name="paleta" id="paleta-negre">
+              <label for="paleta-negre">
+                <span class="theme-swatch" style="--swatch: #242528" aria-hidden="true"></span>
+                Negre
+              </label>
+            </div>
+            <div class="theme-option">
+              <input type="radio" name="paleta" id="paleta-vice">
+              <label for="paleta-vice">
+                <span class="theme-swatch" style="--swatch: linear-gradient(140deg, #6531a8, #e45298 50%, #ffc172)" aria-hidden="true"></span>
+                Capvespre neó
+              </label>
+            </div>
           </div>
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-verd">
-            <label for="paleta-verd">
-              <span class="theme-swatch" style="--swatch: #489979" aria-hidden="true"></span>
-              Verd
-            </label>
-          </div>
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-blau">
-            <label for="paleta-blau">
-              <span class="theme-swatch" style="--swatch: #4b91d2" aria-hidden="true"></span>
-              Blau
-            </label>
-          </div>
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-vermell">
-            <label for="paleta-vermell">
-              <span class="theme-swatch" style="--swatch: #ce5660" aria-hidden="true"></span>
-              Vermell
-            </label>
-          </div>
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-gris">
-            <label for="paleta-gris">
-              <span class="theme-swatch" style="--swatch: #a8a9ae" aria-hidden="true"></span>
-              Gris clar
-            </label>
-          </div>
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-negre">
-            <label for="paleta-negre">
-              <span class="theme-swatch" style="--swatch: #242528" aria-hidden="true"></span>
-              Negre
-            </label>
-          </div>
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-vice">
-            <label for="paleta-vice">
-              <span class="theme-swatch" style="--swatch: linear-gradient(140deg, #6531a8, #e45298 50%, #ffc172)" aria-hidden="true"></span>
-              Capvespre neó
-            </label>
-          </div>
-          <div class="theme-option">
-            <input type="radio" name="paleta" id="paleta-pixel">
-            <label for="paleta-pixel">
-              <span class="theme-swatch theme-swatch--pixel" style="--swatch: linear-gradient(#7db751 52%, #8a5939 52%)" aria-hidden="true"></span>
-              Món pixelat
-            </label>
-          </div>
-        </div>
-      </fieldset>
+        </fieldset>
+      </details>
     </div>
 
     <div class="container hero-inner">
@@ -109,19 +108,18 @@
     <div class="card-grid">
       <!-- Cada article té una vista de portada i una vista de bloc activada amb :target.
            Per afegir un bloc, duplica l'article i actualitza els identificadors i enllaços.
-           Posa cada pràctica a la seva carpeta i afegeix-ne la ruta relativa a practice-list. -->
+           Posa cada pràctica a la seva carpeta i afegeix-ne la ruta relativa a practice-list.
+           Afegeix el RA o AEA oficial i l’enllaç als apunts quan estiguin disponibles. -->
       <article class="card card--design" id="interficies" tabindex="-1" aria-labelledby="titol-interficies">
         <header class="card-header">
           <a class="card-back" href="#blocs-tematics"><span aria-hidden="true">←</span> Torna als blocs</a>
           <h3 id="titol-interficies">Disseny d’interfícies</h3>
           <p class="card-subtitle">Estructura i prototipatge</p>
-          <p class="tag">RA / AEA pendent</p>
+          <p class="tag">2 pràctiques</p>
         </header>
-        <!-- Per utilitzar una imatge pròpia, substitueix aquest div per un img amb
-             class="card-image", un src relatiu i un alt que descrigui la imatge. -->
-        <div class="card-image illustration illustration--design" role="img"
-             aria-label="Esbós d’una interfície amb una barra lateral i una àrea de contingut">
-          <span class="illustration__window" aria-hidden="true"></span>
+        <div class="card-image illustration illustration--design">
+          <img class="illustration__preview" src="./01-fitxa-personatge/fitxa-personatge.png"
+               alt="Fitxa de personatge amb un retrat i una signatura" decoding="async">
         </div>
         <div class="card-body">
           <p>Recull els esbossos, els prototips i les decisions de disseny de cada projecte.</p>
@@ -157,8 +155,7 @@
           </div>
         </div>
         <footer class="card-footer">
-          <a>Apunts de classe</a>
-          <a>Repositori de GitHub</a>
+          <a class="repo-link" href="https://github.com/Reynaga013/Git_A3D2-Classes1090">Repositori de GitHub</a>
         </footer>
       </article>
 
@@ -167,11 +164,11 @@
           <a class="card-back" href="#blocs-tematics"><span aria-hidden="true">←</span> Torna als blocs</a>
           <h3 id="titol-web">Desenvolupament web</h3>
           <p class="card-subtitle">HTML, CSS i disseny adaptable</p>
-          <p class="tag">RA / AEA pendent</p>
+          <p class="tag">2 versions</p>
         </header>
-        <div class="card-image illustration illustration--web" role="img"
-             aria-label="Símbols de codi sobre una finestra d’editor">
-          <span class="illustration__window" aria-hidden="true">&lt;/&gt;</span>
+        <div class="card-image illustration illustration--web">
+          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/vista-previa.webp"
+               alt="Portada del portafolis amb la presentació i un render de perfums" decoding="async">
         </div>
         <div class="card-body">
           <p>Agrupa els exemples de maquetació i les pràctiques de creació de pàgines web.</p>
@@ -205,8 +202,8 @@
           </div>
         </div>
         <footer class="card-footer">
-          <a>Apunts de classe</a>
-          <a>Repositori de GitHub</a>
+          <a href="./04-portafolis-html-css/LEEME.txt">Notes del portafolis</a>
+          <a class="repo-link" href="https://github.com/Reynaga013/Git_A3D2-Classes1090">Repositori de GitHub</a>
         </footer>
       </article>
 
@@ -215,13 +212,11 @@
           <a class="card-back" href="#blocs-tematics"><span aria-hidden="true">←</span> Torna als blocs</a>
           <h3 id="titol-multimedia">Producció multimèdia</h3>
           <p class="card-subtitle">Imatge, so i vídeo</p>
-          <p class="tag">RA / AEA pendent</p>
+          <p class="tag">1 galeria</p>
         </header>
-        <div class="card-image illustration illustration--media" role="img"
-             aria-label="Reproductor de vídeo amb un botó de reproducció i una barra de progrés">
-          <span class="illustration__window" aria-hidden="true">
-            <span class="illustration__play">▶</span>
-          </span>
+        <div class="card-image illustration illustration--media">
+          <img class="illustration__preview" src="./04-portafolis-html-css/imagenes/casa.webp"
+               alt="Render 3D d’una casa de gnoms" decoding="async">
         </div>
         <div class="card-body">
           <p>Reuneix les activitats d’edició i d’integració de recursos audiovisuals.</p>
@@ -246,8 +241,7 @@
           </div>
         </div>
         <footer class="card-footer">
-          <a>Apunts de classe</a>
-          <a>Repositori de GitHub</a>
+          <a class="repo-link" href="https://github.com/Reynaga013/Git_A3D2-Classes1090">Repositori de GitHub</a>
         </footer>
       </article>
     </div>
@@ -256,10 +250,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <address class="author-links">
-        <!-- Mostra l'adreça real i afegeix href="mailto:..." al primer enllaç.
-             Afegeix l'URL del teu perfil de GitHub com a href del segon. -->
-        <a>Contacte de l’autor</a>
-        <a>Perfil de GitHub</a>
+        <a href="mailto:miguelangel.reynaga013@gmail.com">miguelangel.reynaga013@gmail.com</a>
+        <a href="https://github.com/reynaga013">GitHub @reynaga013</a>
       </address>
       <p>Curs acadèmic 2026–2027</p>
       <p><a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca">CC BY-NC-SA 4.0</a></p>
