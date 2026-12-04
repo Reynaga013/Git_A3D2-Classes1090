@@ -59,7 +59,7 @@ body:has(#paleta-gris:checked) {
   --theme-glow: #acadb3;
 }
 
-body:has(.theme-option input:checked:not(#paleta-rosa, #paleta-negre)) {
+body:has(:is(#paleta-verd, #paleta-blau, #paleta-vermell, #paleta-gris):checked) {
   --page: color-mix(in srgb, var(--theme-base), white 50%);
   --ink: color-mix(in srgb, var(--theme-deep), black 64%);
   --muted: color-mix(in srgb, var(--theme-deep), #4e4e53 38%);
@@ -113,6 +113,71 @@ body:has(#paleta-negre:checked) {
   --glass-shadow: 0 1rem 2.5rem rgb(0 0 0 / 38%), inset 0 1px 0 var(--glass-edge);
   --small-shadow: 0 0.45rem 1.1rem rgb(0 0 0 / 24%);
   --art-shadow: 0 0.55rem 1rem rgb(0 0 0 / 35%);
+}
+
+/* Capvespre de neó amb fons nocturn, rosa i coral. */
+body:has(#paleta-vice:checked) {
+  color-scheme: dark;
+  --theme-base: #3a2153;
+  --theme-glow: #f27baa;
+  --page: #170f2d;
+  --ink: #fff3f4;
+  --muted: #ead2eb;
+  --accent: #ffcd9f;
+  --accent-alt: #ffbce1;
+  --tint: #552752;
+  --line: #9c5e93;
+  --surface: #2a193e;
+  --raised: #352047;
+  --detail-start: #482653;
+  --detail-end: #281737;
+  --ambient-start: #622e71;
+  --ambient-end: #642b53;
+  --ambient-bottom: #3f265f;
+  --glass-edge: rgb(255 168 208 / 38%);
+  --glass-start: rgb(64 32 78 / 86%);
+  --glass-end: rgb(38 23 58 / 78%);
+  --glass-footer: rgb(29 17 45 / 55%);
+  --media-start: #a63f7e;
+  --media-end: #532c6a;
+  --art-marker: #ffb7db;
+  --art-panel: #96396f;
+  --glass-shadow: 0 1rem 2.5rem rgb(18 6 36 / 40%), inset 0 1px 0 var(--glass-edge);
+  --small-shadow: 0 0.45rem 1.1rem rgb(18 6 36 / 24%);
+}
+
+/* Cel, herba i terra amb una textura de píxels. */
+body:has(#paleta-pixel:checked) {
+  --theme-base: #ddecbd;
+  --theme-glow: #79a94e;
+  --page: #dfedc8;
+  --ink: #263819;
+  --muted: #425634;
+  --accent: #2b541c;
+  --accent-alt: #64401f;
+  --tint: #e4efc6;
+  --line: #8ca36b;
+  --surface: #f7f6de;
+  --raised: #fcfae9;
+  --detail-start: #eff4d1;
+  --detail-end: #d8e8b3;
+  --ambient-start: #bbdef3;
+  --ambient-end: #b6d68d;
+  --ambient-bottom: #cbb18a;
+  --glass-edge: #738957;
+  --glass-start: #f5f6de;
+  --glass-end: #eef1d1;
+  --glass-footer: #e5edc7;
+  --art-lines: rgb(62 68 39 / 17%);
+  --media-start: #628a46;
+  --media-end: #455f32;
+  --art-marker: #5a7331;
+  --art-panel: #90ab52;
+  --glass-shadow: 0 0.35rem 0 #63794a;
+  --small-shadow: 0 0.2rem 0 #728658;
+  --art-shadow: 0.25rem 0.25rem 0 rgb(53 68 39 / 55%);
+  --radius-large: 0.25rem;
+  --radius: 0.2rem;
 }
 
 * {
@@ -266,6 +331,10 @@ a[href]:hover {
   background: var(--swatch);
 }
 
+.theme-swatch--pixel {
+  border-radius: 0.12rem;
+}
+
 @media (hover: hover) {
   .theme-option label:hover {
     background: var(--tint);
@@ -371,33 +440,100 @@ h1 {
   letter-spacing: -0.045em;
 }
 
-/* Accessos directes a cada bloc */
-.block-nav {
-  margin-block-end: 1.3rem;
+/* La portada només mostra les entrades als blocs. */
+.card:not(:target) :is(.card-back, .block-work, .card-footer),
+.card:target .block-open,
+.skip-link--block,
+body:has(.card:target) .skip-link--index {
+  display: none;
 }
 
-.block-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+body:has(#interficies:target) .skip-link--block[href="#interficies"],
+body:has(#web:target) .skip-link--block[href="#web"],
+body:has(#multimedia:target) .skip-link--block[href="#multimedia"] {
+  display: block;
 }
 
-.block-nav a {
+.block-open[href],
+.card-back[href] {
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--glass-edge);
+  justify-content: space-between;
+  align-self: flex-start;
+  gap: 0.55rem;
+  min-block-size: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--raised);
   font-size: 0.875rem;
+  text-decoration: none;
 }
 
-.block-nav a:is(:hover, :focus-visible, :active) {
+.block-open[href] {
+  margin-block-start: auto;
+}
+
+.block-open[href]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  content: "";
+}
+
+:is(.block-open, .card-back)[href]:is(:hover, :focus-visible) {
+  border-color: var(--accent);
   background: var(--tint);
+}
+
+.card-back[href] {
+  margin-block-end: 1rem;
+}
+
+/* Un enllaç amb fragment obre un bloc i manté la paleta escollida. */
+body:has(.card:target) .hero-inner {
+  display: block;
+  padding: 0.95rem 1.25rem;
+}
+
+body:has(.card:target) .hero-inner :is(.course, .module, .course-details),
+.card-grid:has(.card:target) > .card:not(:target) {
+  display: none;
+}
+
+body:has(.card:target) .hero-inner h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+body:has(.card:target) #blocs-tematics {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.card-grid:has(.card:target) {
+  grid-template-columns: minmax(0, 52rem);
+  justify-content: center;
+}
+
+.card:target {
+  display: block;
+  scroll-margin-block-start: 18rem;
+}
+
+.card:target h3 {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+.block-work .practice-thumbnail {
+  inline-size: 3.5rem;
+  block-size: 2.75rem;
+}
+
+@media (min-width: 42rem) {
+  .card:target .card-image {
+    aspect-ratio: 4.1;
+  }
 }
 
 .card-grid {
@@ -429,7 +565,7 @@ h1 {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr;
   scroll-margin-block-start: 1rem;
   border-radius: var(--radius);
 }
@@ -447,9 +583,9 @@ h1 {
 /* En pantalles amples, alinea les parts de les targetes de cada fila. */
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 42rem) {
-    .card {
+    .card:not(:target) {
       grid-template-rows: subgrid;
-      grid-row: span 4;
+      grid-row: span 3;
       row-gap: 0;
     }
   }
@@ -474,12 +610,12 @@ h1 {
   box-shadow: inset 0 0 0 1px var(--screen-glow);
 }
 
-.card:is(:focus-within, :target) {
+.card:not(:target):focus-within {
   --highlight: 1;
 }
 
 @media (hover: hover) {
-  .card:hover {
+  .card:not(:target):hover {
     --highlight: 1;
   }
 }
@@ -496,7 +632,7 @@ h1 {
     transition: transform 240ms ease-out;
   }
 
-  .card:hover {
+  .card:not(:target):hover {
     transform: translateY(-0.2rem);
   }
 }
@@ -529,11 +665,13 @@ h1 {
 }
 
 .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   color: var(--muted);
 }
 
 .card h4 {
-  margin-block-start: 1rem;
   color: var(--ink);
   font-size: 0.875rem;
 }
@@ -720,6 +858,58 @@ h1 {
   border-block-start: 0.55rem solid var(--line);
   color: var(--accent);
   font: 750 clamp(1.15rem, 3vw, 2.1rem)/1 ui-monospace, monospace;
+}
+
+/* Escenes originals dibuixades amb CSS per a les dues paletes temàtiques. */
+body:has(#paleta-vice:checked) .illustration {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 1.4rem, #f8a5da45 1.4rem 1.5rem) 0 100% / 100% 20% no-repeat,
+    linear-gradient(0deg, #29183f 0 20%, transparent 20%),
+    radial-gradient(circle at 84% 31%, #ffd28d 0 11%, transparent 11.5%),
+    linear-gradient(155deg, #532d89, #d34387 61%, #ffad70);
+}
+
+body:has(#paleta-vice:checked) .illustration__window {
+  border-color: #ffc6e0;
+}
+
+body:has(#paleta-pixel:checked) :is(h1, h2, h3) {
+  font-family: ui-monospace, monospace;
+  letter-spacing: -0.035em;
+}
+
+body:has(#paleta-pixel:checked) :is(
+  .theme-options, .theme-option label, .course, .tag, .card-image,
+  .illustration__window, .illustration__play, .practice-link, .practice-thumbnail,
+  .block-open, .card-back, .card-footer a
+) {
+  border-radius: var(--radius);
+}
+
+body:has(#paleta-pixel:checked) .illustration {
+  background:
+    repeating-linear-gradient(90deg, var(--art-lines) 0 1px, transparent 1px 0.75rem),
+    repeating-linear-gradient(var(--art-lines) 0 1px, transparent 1px 0.75rem),
+    linear-gradient(#add8ef 0 67%, #82af53 67% 81%, #946546 81%);
+}
+
+body:has(#paleta-pixel:checked) .illustration::after {
+  position: absolute;
+  inset: auto 0 19% auto;
+  inline-size: 41%;
+  block-size: 48%;
+  clip-path: polygon(
+    0 100%, 0 75%, 20% 75%, 20% 50%, 40% 50%, 40% 25%, 60% 25%,
+    60% 0, 80% 0, 80% 25%, 100% 25%, 100% 100%
+  );
+  background: #527d3d;
+  pointer-events: none;
+  content: "";
+}
+
+body:has(#paleta-pixel:checked) .illustration__window {
+  z-index: 1;
+  border-color: var(--glass-edge);
 }
 
 /* Peu general i preferència de transparència reduïda */

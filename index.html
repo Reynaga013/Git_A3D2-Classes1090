@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Índex de pràctiques · Miguel Reynaga</title>
   <meta name="description" content="Índex de treballs, exercicis i pràctiques del mòdul 1090, organitzats per blocs temàtics.">
-  <link rel="stylesheet" href="./style.css?v=422e7eac05">
+  <link rel="stylesheet" href="./style.css?v=d59f78559a">
 </head>
 <body>
-  <a class="skip-link" href="#contingut">Salta al contingut</a>
+  <a class="skip-link skip-link--index" href="#contingut">Salta al contingut</a>
+  <a class="skip-link skip-link--block" href="#interficies">Salta al contingut del bloc</a>
+  <a class="skip-link skip-link--block" href="#web">Salta al contingut del bloc</a>
+  <a class="skip-link skip-link--block" href="#multimedia">Salta al contingut del bloc</a>
 
   <header class="hero">
     <!-- Els controls natius canvien la paleta amb CSS. -->
@@ -58,6 +61,20 @@
               Negre
             </label>
           </div>
+          <div class="theme-option">
+            <input type="radio" name="paleta" id="paleta-vice">
+            <label for="paleta-vice">
+              <span class="theme-swatch" style="--swatch: linear-gradient(140deg, #6531a8, #e45298 50%, #ffc172)" aria-hidden="true"></span>
+              Capvespre neó
+            </label>
+          </div>
+          <div class="theme-option">
+            <input type="radio" name="paleta" id="paleta-pixel">
+            <label for="paleta-pixel">
+              <span class="theme-swatch theme-swatch--pixel" style="--swatch: linear-gradient(#7db751 52%, #8a5939 52%)" aria-hidden="true"></span>
+              Món pixelat
+            </label>
+          </div>
         </div>
       </fieldset>
     </div>
@@ -87,22 +104,16 @@
   </header>
 
   <main id="contingut" class="container main" tabindex="-1">
-    <h2 id="blocs-tematics">Blocs temàtics</h2>
-    <nav class="block-nav" aria-labelledby="blocs-tematics">
-      <ul>
-        <li><a href="#interficies">Disseny d’interfícies</a></li>
-        <li><a href="#web">Desenvolupament web</a></li>
-        <li><a href="#multimedia">Producció multimèdia</a></li>
-      </ul>
-    </nav>
+    <h2 id="blocs-tematics" tabindex="-1">Blocs temàtics</h2>
 
     <div class="card-grid">
-      <!-- Cada pràctica va en una carpeta pròpia al mateix nivell que index.html.
-           Enllaça el seu fitxer amb una ruta relativa des de la targeta corresponent.
-           Per afegir un bloc, duplica un article, assigna-li un id únic i afegeix-lo al menú. -->
-      <article class="card card--design" id="interficies" tabindex="-1">
+      <!-- Cada article té una vista de portada i una vista de bloc activada amb :target.
+           Per afegir un bloc, duplica l'article i actualitza els identificadors i enllaços.
+           Posa cada pràctica a la seva carpeta i afegeix-ne la ruta relativa a practice-list. -->
+      <article class="card card--design" id="interficies" tabindex="-1" aria-labelledby="titol-interficies">
         <header class="card-header">
-          <h3>Disseny d’interfícies</h3>
+          <a class="card-back" href="#blocs-tematics"><span aria-hidden="true">←</span> Torna als blocs</a>
+          <h3 id="titol-interficies">Disseny d’interfícies</h3>
           <p class="card-subtitle">Estructura i prototipatge</p>
           <p class="tag">RA / AEA pendent</p>
         </header>
@@ -114,31 +125,36 @@
         </div>
         <div class="card-body">
           <p>Recull els esbossos, els prototips i les decisions de disseny de cada projecte.</p>
-          <h4>Exercicis, exemples i pràctiques</h4>
-          <ul class="practice-list">
-            <li>
-              <a class="practice-link" href="./01-fitxa-personatge/fitxa-personatge.png">
-                <img class="practice-thumbnail" src="./01-fitxa-personatge/fitxa-personatge.png"
-                     alt="" width="56" height="44" loading="lazy">
-                <span class="practice-name">
-                  <strong>01. Fitxa de personatge</strong>
-                  <span>Imatge PNG</span>
-                </span>
-                <span class="practice-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="practice-link" href="./02-maqueta-portafolis/maqueta-portafolis.png">
-                <img class="practice-thumbnail" src="./02-maqueta-portafolis/maqueta-portafolis.png"
-                     alt="" width="56" height="44" loading="lazy">
-                <span class="practice-name">
-                  <strong>02. Maqueta del portafolis</strong>
-                  <span>Imatge PNG</span>
-                </span>
-                <span class="practice-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
+          <a class="block-open" id="obre-interficies" href="#interficies" aria-labelledby="obre-interficies titol-interficies">
+            Obre el bloc <span aria-hidden="true">→</span>
+          </a>
+          <div class="block-work">
+            <h4>Exercicis, exemples i pràctiques</h4>
+            <ul class="practice-list">
+              <li>
+                <a class="practice-link" href="./01-fitxa-personatge/fitxa-personatge.png">
+                  <img class="practice-thumbnail" src="./01-fitxa-personatge/fitxa-personatge.png"
+                       alt="" width="56" height="44" loading="lazy">
+                  <span class="practice-name">
+                    <strong>01. Fitxa de personatge</strong>
+                    <span>Imatge PNG</span>
+                  </span>
+                  <span class="practice-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a class="practice-link" href="./02-maqueta-portafolis/maqueta-portafolis.png">
+                  <img class="practice-thumbnail" src="./02-maqueta-portafolis/maqueta-portafolis.png"
+                       alt="" width="56" height="44" loading="lazy">
+                  <span class="practice-name">
+                    <strong>02. Maqueta del portafolis</strong>
+                    <span>Imatge PNG</span>
+                  </span>
+                  <span class="practice-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
         <footer class="card-footer">
           <a>Apunts de classe</a>
@@ -146,9 +162,10 @@
         </footer>
       </article>
 
-      <article class="card" id="web" tabindex="-1">
+      <article class="card" id="web" tabindex="-1" aria-labelledby="titol-web">
         <header class="card-header">
-          <h3>Desenvolupament web</h3>
+          <a class="card-back" href="#blocs-tematics"><span aria-hidden="true">←</span> Torna als blocs</a>
+          <h3 id="titol-web">Desenvolupament web</h3>
           <p class="card-subtitle">HTML, CSS i disseny adaptable</p>
           <p class="tag">RA / AEA pendent</p>
         </header>
@@ -158,29 +175,34 @@
         </div>
         <div class="card-body">
           <p>Agrupa els exemples de maquetació i les pràctiques de creació de pàgines web.</p>
-          <h4>Exercicis, exemples i pràctiques</h4>
-          <ul class="practice-list">
-            <li>
-              <a class="practice-link" href="./03-portafolis-html/index.html">
-                <span class="practice-name">
-                  <strong>03. Portafolis en HTML</strong>
-                  <span>Primera versió</span>
-                </span>
-                <span class="practice-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="practice-link" href="./04-portafolis-html-css/index.html">
-                <img class="practice-thumbnail" src="./04-portafolis-html-css/imagenes/perfumes.webp"
-                     alt="" width="56" height="44" loading="lazy">
-                <span class="practice-name">
-                  <strong>04. Portafolis amb HTML i CSS</strong>
-                  <span>Versió amb imatges i vídeos</span>
-                </span>
-                <span class="practice-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
+          <a class="block-open" id="obre-web" href="#web" aria-labelledby="obre-web titol-web">
+            Obre el bloc <span aria-hidden="true">→</span>
+          </a>
+          <div class="block-work">
+            <h4>Exercicis, exemples i pràctiques</h4>
+            <ul class="practice-list">
+              <li>
+                <a class="practice-link" href="./03-portafolis-html/index.html">
+                  <span class="practice-name">
+                    <strong>03. Portafolis en HTML</strong>
+                    <span>Primera versió</span>
+                  </span>
+                  <span class="practice-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a class="practice-link" href="./04-portafolis-html-css/index.html">
+                  <img class="practice-thumbnail" src="./04-portafolis-html-css/imagenes/perfumes.webp"
+                       alt="" width="56" height="44" loading="lazy">
+                  <span class="practice-name">
+                    <strong>04. Portafolis amb HTML i CSS</strong>
+                    <span>Versió amb imatges i vídeos</span>
+                  </span>
+                  <span class="practice-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
         <footer class="card-footer">
           <a>Apunts de classe</a>
@@ -188,9 +210,10 @@
         </footer>
       </article>
 
-      <article class="card card--media" id="multimedia" tabindex="-1">
+      <article class="card card--media" id="multimedia" tabindex="-1" aria-labelledby="titol-multimedia">
         <header class="card-header">
-          <h3>Producció multimèdia</h3>
+          <a class="card-back" href="#blocs-tematics"><span aria-hidden="true">←</span> Torna als blocs</a>
+          <h3 id="titol-multimedia">Producció multimèdia</h3>
           <p class="card-subtitle">Imatge, so i vídeo</p>
           <p class="tag">RA / AEA pendent</p>
         </header>
@@ -202,20 +225,25 @@
         </div>
         <div class="card-body">
           <p>Reuneix les activitats d’edició i d’integració de recursos audiovisuals.</p>
-          <h4>Recursos multimèdia</h4>
-          <ul class="practice-list">
-            <li>
-              <a class="practice-link" href="./04-portafolis-html-css/index.html#ver-mis-proyectos">
-                <img class="practice-thumbnail" src="./04-portafolis-html-css/imagenes/casa.webp"
-                     alt="" width="56" height="44" loading="lazy">
-                <span class="practice-name">
-                  <strong>Renders i vídeos del portafolis</strong>
-                  <span>Galeria de projectes</span>
-                </span>
-                <span class="practice-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
+          <a class="block-open" id="obre-multimedia" href="#multimedia" aria-labelledby="obre-multimedia titol-multimedia">
+            Obre el bloc <span aria-hidden="true">→</span>
+          </a>
+          <div class="block-work">
+            <h4>Recursos multimèdia</h4>
+            <ul class="practice-list">
+              <li>
+                <a class="practice-link" href="./04-portafolis-html-css/index.html#ver-mis-proyectos">
+                  <img class="practice-thumbnail" src="./04-portafolis-html-css/imagenes/casa.webp"
+                       alt="" width="56" height="44" loading="lazy">
+                  <span class="practice-name">
+                    <strong>Renders i vídeos del portafolis</strong>
+                    <span>Galeria de projectes</span>
+                  </span>
+                  <span class="practice-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
         <footer class="card-footer">
           <a>Apunts de classe</a>
